@@ -54,33 +54,24 @@ Document the GPIO pins used, their modes, and their purposes.
 |---|---|---|---|
 | LED | PE 0 | Output | LED output |
 | Button | PE 1| Input- Pullup| Button press Input|
-### Main Logic
 
-Explain how the firmware detects inactivity and responds to it.
-
-Include important code snippets and explain their functionality.
 
 ## 7. Testing and Results
 
-Document:
+| Test Case ID | Input | Expected Behavior| Test Result|
+| TC1.1 | Boot device and leave untouched. | LED remains completely OFF for exactly 60 seconds; at T = 60.00 s, LED starts blinking at 250 ms toggle interval. | PASS |
+| TC1.2 | Press button at T = 45 s. | Inactivity timer resets; LED remains OFF until T = 105 s (45 + 60). | PASS |
+| TC1.3 | Allow LED to blink (inactive state), then press button. | LED turns OFF immediately (< 10 ms latency) and inactivity countdown resets to 60 s.| PASS |
+|TC1.4 | Rapid chatter: button pressed 10 times in 1 second. | Debouncer absorbs physical bounce; timer resets cleanly without spurious locks. | PASS |
 
-- Hardware testing procedure
-- Expected behavior
-- Actual observed behavior
-- Debugging observations
-- Known limitations
 
-**Test status:** [Not tested / In progress / Passed]
+## 8. Main Concepts
+- Using STM32CubeMX for configuration
+- Using STM32CubeIDE 2.3.0 for development, building and flashing.
+- Switch debouncing software
+- Non-blocking delays
 
-## 8. Challenges and Lessons Learned
+## 9. Challenges
 
-Document the technical challenges encountered and how they were solved.
-
-Examples:
-
-- Understanding the STM32 boot process.
-- Configuring GPIO peripherals.
-- Managing timing in embedded applications.
-- Implementing reliable state transitions.
 
 
