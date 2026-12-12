@@ -54,7 +54,7 @@ The FSM consists of two states:
 1. ST_ACTIVE: The system monitors user activity. The LED remains OFF.
 2. ST_INACTIVE: The inactivity timeout has been reached. The LED blinks at 2 Hz.
 
-![Inactivity Detecter FSM](docs/inactivity_detector_fsm.svg)
+![Inactivity Detecter FSM](doc/inactivity_detector_fsm.drawio.svg)
 
 ### 3. Inactivity monitoring
 4. LED control
