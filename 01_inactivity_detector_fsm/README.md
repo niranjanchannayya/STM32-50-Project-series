@@ -57,7 +57,7 @@ The FSM consists of two states:
 ![Inactivity Detecter FSM](doc/inactivity_detector_fsm.drawio.svg)
 
 ### 3. Inactivity monitoring
-4. LED control
+### 4. LED control
 
 ## 6. Implementation Details
 
@@ -86,6 +86,7 @@ Document the GPIO pins used, their modes, and their purposes.
 - Using STM32CubeIDE 2.3.0 for development, building and flashing.
 - Switch debouncing software
 - Non-blocking delays
+- Finite State Machines
 
 ## 9. Challenges
 
