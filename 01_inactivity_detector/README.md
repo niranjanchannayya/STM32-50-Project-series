@@ -59,6 +59,7 @@ Document the GPIO pins used, their modes, and their purposes.
 ## 7. Testing and Results
 
 | Test Case ID | Input | Expected Behavior| Test Result|
+|---|---|---|---|
 | TC1.1 | Boot device and leave untouched. | LED remains completely OFF for exactly 60 seconds; at T = 60.00 s, LED starts blinking at 250 ms toggle interval. | PASS |
 | TC1.2 | Press button at T = 45 s. | Inactivity timer resets; LED remains OFF until T = 105 s (45 + 60). | PASS |
 | TC1.3 | Allow LED to blink (inactive state), then press button. | LED turns OFF immediately (< 10 ms latency) and inactivity countdown resets to 60 s.| PASS |
