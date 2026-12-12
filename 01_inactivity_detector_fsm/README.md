@@ -49,7 +49,12 @@ The button is active-low
 
 'button_pressed()' is a function that returns a boolean value to indicate if a stable button press has been detected.
 
-###3. Finite State Machine 
+### 3. Finite State Machine 
+The FSM consists of two states:
+1. ST_ACTIVE: The system monitors user activity. The LED remains OFF.
+2. ST_INACTIVE: The inactivity timeout has been reached. The LED blinks at 2 Hz.
+
+![Inactivity Detecter FSM](docs/inactivity_detector_fsm.svg)
 
 ### 3. Inactivity monitoring
 4. LED control
