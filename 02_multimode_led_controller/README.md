@@ -88,6 +88,11 @@ Document the GPIO pins used, their modes, and their purposes.
 
 | Test Case ID | Input | Expected Behavior| Test Result|
 |---|---|---|---|
+| TC2.1 | Power ON system (initial boot). | System enters Mode 0; LED is completely OFF. | PASS |
+| TC2.2 | Press button 1 time. | System transitions to Mode 1; LED turns solid ON. | PASS |
+| TC2.3 | Press button again (2nd press). | System transitions to Mode 2; LED blinks at 1.0 Hz (500 ms ON / 500 ms OFF). | PASS |
+| TC2.4 | Press button again (3rd press). | System transitions to Mode 3; LED blinks at 5.0 Hz (100 ms ON / 100 ms OFF). | PASS |
+| RC2.5 | Press button a 4th time. | System wraps back to Mode 0; LED shuts OFF instantly. | PASS |
 
 
 
