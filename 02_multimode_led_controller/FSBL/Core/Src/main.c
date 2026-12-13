@@ -21,11 +21,26 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include<stdbool.h>
 
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
+
+typedef enum
+{
+	MODE_OFF =0,
+	MODE_ON,
+	MODE_BLINK_1HZ,
+	MODE_BLINK_5HZ
+} state_t;
+
+typedef struct {
+	bool stable;
+	uint8_t counter;
+	uint32_t last_sample;
+} button_t;
 
 /* USER CODE END PTD */
 
@@ -37,6 +52,9 @@
 /* Private macro -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
 
+#define BLINK_1HZ_INTERVAL_MS 500u
+#define BLINK_5HZ_INTERVAL_MS 100u
+
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
@@ -46,12 +64,30 @@ __IO uint32_t BspButtonState = BUTTON_RELEASED;
 
 /* USER CODE BEGIN PV */
 
+uint32_t time_now;
+static bool pressed = false;
+static bool on;
+
+static button_t btn = {
+		.stable = false,
+		.counter = 30,
+		.last_sample = 0 };
+
+static state_t mode = MODE_OFF;
+
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 /* USER CODE BEGIN PFP */
+
+static void led_set(bool led_on);
+static bool button_pressed(uint32_t now);
+static state_t next_state(state_t mode, bool pressed);
+static void update_outputs(state_t m, uint32_t now);
+
 
 /* USER CODE END PFP */
 
@@ -91,13 +127,7 @@ int main(void)
 
   /* USER CODE END 2 */
 
-  /* Initialize leds */
-  BSP_LED_Init(LED_BLUE);
-  BSP_LED_Init(LED_RED);
-  BSP_LED_Init(LED_GREEN);
 
-  /* Initialize USER push-button, will be used to trigger an interrupt each time it's pressed.*/
-  BSP_PB_Init(BUTTON_USER, BUTTON_MODE_EXTI);
 
   /* Initialize COM1 port (115200, 8 bits (7-bit data + 1 stop bit), no parity */
   BspCOMInit.BaudRate   = 115200;
@@ -115,21 +145,17 @@ int main(void)
   /* -- Sample board code to send message over COM1 port ---- */
   printf("Welcome to STM32 world !\n\rBoot project is running...\n\r");
 
-  /* -- Sample board code to switch on leds ---- */
-  BSP_LED_On(LED_BLUE);
-  BSP_LED_On(LED_RED);
-  BSP_LED_On(LED_GREEN);
-
   /* USER CODE END BSP */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+	  time_now = HAL_GetTick();
+	  pressed = button_pressed(time_now);
+	  mode = next_state(mode, pressed);
+	  update_outputs(mode, time_now);
 
-    /* USER CODE END WHILE */
-
-    /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
 }
@@ -309,6 +335,58 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+
+static void led_set(bool led_on) {
+	HAL_GPIO_WritePin(GPIOE, GPIO_PIN_0, led_on? GPIO_PIN_SET:GPIO_PIN_RESET );
+}
+
+static bool button_pressed(uint32_t now) {
+	if (now == btn.last_sample) return false;
+	btn.last_sample = now;
+	bool raw = (HAL_GPIO_ReadPin(GPIOE, GPIO_PIN_1) == GPIO_PIN_RESET? 1:0);
+	if (raw == btn.stable) {btn.counter = 30; return false;}
+	if (--btn.counter!=0) return false;
+	btn.stable = raw;
+	btn.counter = 30;
+	return (btn.stable == true);
+
+}
+
+static state_t next_state(state_t mode, bool pressed) {
+	if (pressed) {
+		mode = (mode+1u)%4u;
+	}
+	return mode;
+}
+
+
+
+static void update_outputs(state_t m, uint32_t now) {
+
+	switch(m) {
+	case MODE_OFF:
+		led_set(false);
+		break;
+
+	case MODE_ON:
+		led_set(true);
+		break;
+
+	case MODE_BLINK_1HZ:
+		on = (now/BLINK_1HZ_INTERVAL_MS)%2u == 0u;
+		led_set(on);
+		break;
+
+	case MODE_BLINK_5HZ:
+		on = (now/BLINK_5HZ_INTERVAL_MS)%2u == 0u;
+		led_set(on);
+		break;
+
+	default:
+		led_set(false);
+		break;
+	}
+}
 
 /* USER CODE END 4 */
 

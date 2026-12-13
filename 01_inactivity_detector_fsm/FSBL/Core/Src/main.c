@@ -89,7 +89,8 @@ static void update_status(state_t s, uint32_t now);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-uint32_t time_now = 0;
+static uint32_t time_now = 0;
+static bool pressed = false;
 uint8_t count = 0;
 uint32_t remaining_time = 0;
 uint32_t inactive_since;
@@ -154,12 +155,12 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  uint32_t now = HAL_GetTick();
-	  bool pressed = button_pressed(now);
+	  time_now = HAL_GetTick();
+	  pressed = button_pressed(time_now);
 
-	  state = next_state(state, now, pressed);
-	  update_outputs(state, now);
-	  update_status(state, now);
+	  state = next_state(state, time_now, pressed);
+	  update_outputs(state, time_now);
+	  update_status(state, time_now);
 
 
 
