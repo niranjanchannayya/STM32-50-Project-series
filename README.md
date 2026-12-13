@@ -62,8 +62,6 @@ Each project will include its own README documenting (adapted as defined in the 
 
 ## Development Philosophy
 
-My approach to these projects is based on understanding rather than simply copying code.
-
 For each project, I aim to:
 
 1. Understand the underlying hardware and peripheral.
