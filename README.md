@@ -39,6 +39,7 @@ The repository is being developed progressively, with each project documented as
 | Project | Topic | Status |
 |---|---|---|
 | Assignment 1 |User Inactivity Detector | Done
+| Assignment 2 | Multi-Mode LED Controller | Done
 
 The project sequence and titles will follow the selected STM32 project roadmap: https://www.aptcomputinglabs.com/blogs/diy-with-stm32-arm-cortex-m-boards/.
 
