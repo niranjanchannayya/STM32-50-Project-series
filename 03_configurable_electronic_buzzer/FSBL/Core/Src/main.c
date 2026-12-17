@@ -53,6 +53,21 @@ typedef struct {
 /* Private macro -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
 
+#define FREQ_440HZ_ARR     8770U
+#define FREQ_440HZ_CCR     4385U
+
+#define FREQ_880HZ_ARR     4385U
+#define FREQ_880HZ_CCR     2193U
+
+#define FREQ_1760HZ_ARR    2192U
+#define FREQ_1760HZ_CCR    1096U
+
+#define FREQ_2500HZ_ARR    1543U
+#define FREQ_2500HZ_CCR    772U
+
+#define FREQ_3500HZ_ARR    1102U
+#define FREQ_3500HZ_CCR    551U
+
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
@@ -74,7 +89,6 @@ static setting_t freq = FREQ_440HZ;
 
 static bool pressed = false;
 static uint32_t time_now;
-static uint32_t last_pressed;
 
 /* USER CODE END PV */
 
@@ -85,7 +99,7 @@ static void MX_GPIO_Init(void);
 static void MX_TIM1_Init(void);
 /* USER CODE BEGIN PFP */
 static bool button_pressed(uint32_t time_now);
-static setting_t next_state (setting_t freq, bool pressed);
+static setting_t next_state (setting_t freq);
 static void update_output(setting_t freq);
 /* USER CODE END PFP */
 
@@ -127,6 +141,7 @@ int main(void)
   MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
   HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_4);
+  __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, FREQ_440HZ_CCR);
 
 
   /* USER CODE END 2 */
@@ -159,8 +174,11 @@ int main(void)
 
 	  time_now = HAL_GetTick();
 	  pressed = button_pressed(time_now);
-	  freq = next_state(freq, pressed);
-	  update_output(freq);
+	  if (pressed) {
+		  freq = next_state(freq);
+		  update_output(freq);
+	  }
+
 
     /* USER CODE BEGIN 3 */
   }
@@ -419,9 +437,8 @@ static bool button_pressed(uint32_t time_now) {
 
 }
 
-static setting_t next_state (setting_t freq, bool pressed) {
-	if (pressed) {
-	freq = (freq + 1u) % 5u; }
+static setting_t next_state (setting_t freq) {
+	freq = (freq + 1u) % 5u;
 	return freq;
 }
 
@@ -429,33 +446,33 @@ static void update_output(setting_t freq) {
 	switch(freq){
 
 	case (FREQ_440HZ):
-			__HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, 4385);
-			__HAL_TIM_SET_AUTORELOAD(&htim1, 8770);
+			__HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, FREQ_440HZ_CCR);
+			__HAL_TIM_SET_AUTORELOAD(&htim1, FREQ_440HZ_ARR);
 			break;
 
 	case (FREQ_880HZ):
-		__HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, 2193);
-	    __HAL_TIM_SET_AUTORELOAD(&htim1, 4385);
+		__HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, FREQ_880HZ_CCR);
+	    __HAL_TIM_SET_AUTORELOAD(&htim1, FREQ_880HZ_ARR);
 	    break;
 
 	case (FREQ_1760HZ):
-		__HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, 1096);
-		__HAL_TIM_SET_AUTORELOAD(&htim1, 2192);
+		__HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, FREQ_1760HZ_CCR);
+		__HAL_TIM_SET_AUTORELOAD(&htim1, FREQ_1760HZ_ARR);
 		break;
 
 	case (FREQ_2500HZ):
-		__HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, 772);
-		__HAL_TIM_SET_AUTORELOAD(&htim1, 1543);
+		__HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, FREQ_2500HZ_CCR);
+		__HAL_TIM_SET_AUTORELOAD(&htim1, FREQ_2500HZ_ARR);
 		break;
 
 	case (FREQ_3500HZ):
-		__HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, 551);
-		__HAL_TIM_SET_AUTORELOAD(&htim1, 1102);
+		__HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, FREQ_3500HZ_CCR);
+		__HAL_TIM_SET_AUTORELOAD(&htim1, FREQ_3500HZ_ARR);
 		break;
 
 	default:
-		__HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, 4385);
-		__HAL_TIM_SET_AUTORELOAD(&htim1, 8770);
+		__HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, FREQ_440HZ_CCR);
+		__HAL_TIM_SET_AUTORELOAD(&htim1, FREQ_440HZ_ARR);
 		break;
 
 	}
