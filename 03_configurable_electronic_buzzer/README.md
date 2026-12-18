@@ -99,7 +99,7 @@ Where:
 | Parameter | Description |
 |---|---|
 | `f_PWM` | PWM output frequency (Hz) |
-| `f_TIM` | Timer input clock frequency (Hz) |
+| `f_TIM` | Timer input clock frequency (Hz) - 440MHz in our case |
 | `PSC` | Prescaler register value |
 | `ARR` | Auto-reload register value |
 
@@ -147,44 +147,15 @@ $$
 CCR = \frac{ARR+1}{2}
 $$
 
-#### 5. PWM Period
-
-The PWM period represents the time required to complete one full PWM cycle.
-
-$$
-T_{PWM} = \frac{1}{f_{PWM}}
-$$
-
-For example, at 440 Hz:
-
-$$
-T_{PWM} = \frac{1}{440} \approx 2.273\ ms
-$$
-
-#### 6. Example: STM32N657X0 Configuration
-
-The following calculations assume:
-
-Timer input clock (f_TIM) = 440 MHz
-
-Prescaler (PSC) = 113
-
-Desired duty cycle = 50%
-
-Timer counter frequency:
-
-$$
-f_{CNT} = \frac{440,000,000}{113+1}
-$$
-
-$$
-f_{CNT} \approx 3.86\ MHz
-$$
 
 ## 7. Testing and Results
 
 | Test Case ID | Input | Expected Behavior| Test Result|
 |---|---|---|---|
+| TC3.1 | System boot / Setting 1. | Buzzer emits stable 440 Hz tone. | PASS |
+| TC3.3 | Press button 1 time (Setting 2). | Pitch doubles to 880 Hz. | PASS |
+| TC3.3 | Step through to Setting 5 and press again. | From 3500 Hz, the setting wraps seamlessly back to 440 Hz. | PASS |
+
 
 
 
